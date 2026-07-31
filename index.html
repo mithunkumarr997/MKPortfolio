@@ -1,0 +1,541 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MK Raja Portfolio</title>
+
+<style>
+html{
+    scroll-behavior:smooth;
+}
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Arial,sans-serif;
+}
+
+body{
+margin:0;
+background:linear-gradient(135deg,#0f172a,#1e293b,#0f172a);
+font-family:Arial,sans-serif;
+color:white;
+}
+
+.navbar{
+display:flex;
+justify-content:space-between;
+align-items:center;
+padding:15px 30px;
+background:#111827;
+position:sticky;
+top:0;
+}
+
+.navbar h2{
+color:#00ff99;
+}
+
+.navbar ul{
+display:flex;
+list-style:none;
+}
+
+.navbar li{
+margin-left:20px;
+}
+
+.navbar a{
+color:white;
+text-decoration:none;
+}
+
+.hero{
+text-align:center;
+padding:60px 20px;
+}
+
+.profile{
+width:180px;
+height:180px;
+border-radius:50%;
+border:4px solid #00ff99;
+box-shadow:0 0 30px #00ff99;
+object-fit:cover;
+animation:zoom 3s infinite;
+}
+
+@keyframes zoom{
+50%{
+transform:scale(1.05);
+}
+}
+button{
+padding:12px 25px;
+background:#00ff99;
+border:none;
+border-radius:10px;
+font-size:18px;
+cursor:pointer;
+margin-top:20px;
+}
+
+.card{
+width:350px;
+background:#1e293b;
+padding:25px;
+border-radius:20px;
+text-align:center;
+box-shadow:0 0 25px #00ff99;
+}
+
+.logo{
+width:160px;
+height:160px;
+border-radius:50%;
+object-fit:cover;
+border:4px solid #00ff99;
+}
+
+.profile{
+width:120px;
+margin-top:15px;
+}
+
+h1{
+color:#00ff99;
+margin-top:15px;
+}
+
+h3{
+color:white;
+margin-top:10px;
+}
+
+p{
+color:#ddd;
+margin-top:10px;
+}
+
+button{
+    padding:14px 30px;
+    font-size:18px;
+    font-weight:bold;
+    color:white;
+    border:none;
+    border-radius:50px;
+    cursor:pointer;
+    background:linear-gradient(45deg,#00ff99,#00ccff,#00ff99);
+    background-size:300% 300%;
+    animation:gradient 4s ease infinite;
+    transition:0.3s;
+    box-shadow:0 0 15px #00ff99;
+}
+
+button:hover{
+    transform:scale(1.08);
+    box-shadow:0 0 20px #00ff99,
+               0 0 40px #00ff99,
+               0 0 60px #00ff99;
+}
+button{
+    transition:0.3s;
+}
+
+button:hover{
+    transform:scale(1.08);
+}
+@keyframes gradient{
+    0%{
+        background-position:0% 50%;
+    }
+    50%{
+        background-position:100% 50%;
+    }
+    100%{
+        background-position:0% 50%;
+    }
+}
+.social{
+margin-top:20px;
+}
+
+.social a{
+text-decoration:none;
+color:#00ff99;
+margin:10px;
+font-size:18px;
+}
+.about{
+padding:40px 20px;
+text-align:center;
+}
+
+.about h2{
+color:#00ff99;
+margin-bottom:15px;
+}
+
+.about p{
+font-size:18px;
+line-height:30px;
+max-width:700px;
+margin:auto;
+color:#ddd;
+}
+.skills{
+    padding:40px 20px;
+    text-align:center;
+}
+
+.skills h2{
+    color:#00ff99;
+    margin-bottom:20px;
+}
+
+.skills p{
+    margin:15px 0 5px;
+    color:white;
+    font-weight:bold;
+}
+
+progress{
+    width:80%;
+    height:20px;
+    border-radius:10px;
+}
+.projects{
+padding:40px 20px;
+text-align:center;
+}
+
+.projects h2{
+color:#00ff99;
+margin-bottom:20px;
+}
+
+.project{
+background:#1e293b;
+margin:20px auto;
+padding:20px;
+width:80%;
+border-radius:15px;
+box-shadow:0 0 15px #00ff99;
+}
+
+.project h3{
+color:#00ff99;
+margin-bottom:10px;
+}
+
+.project p{
+color:#ddd;
+}
+.project{
+    transition:0.3s;
+}
+
+.project:hover{
+    transform:translateY(-8px);
+    box-shadow:0 0 25px #00ff99;
+}
+.contact{
+    padding:40px 20px;
+    text-align:center;
+}
+
+.contact h2{
+    color:#00ff99;
+    margin-bottom:20px;
+}
+
+.contact input,
+.contact textarea{
+    width:80%;
+    padding:12px;
+    margin:10px 0;
+    border:none;
+    border-radius:10px;
+    font-size:16px;
+}
+
+.contact textarea{
+    height:120px;
+    resize:none;
+}
+
+.contact button{
+    background:#00ff99;
+    color:black;
+    padding:12px 25px;
+    border:none;
+    border-radius:10px;
+    font-size:18px;
+    cursor:pointer;
+}
+
+.contact button:hover{
+    background:white;
+}
+footer{
+    text-align:center;
+    padding:20px;
+    background:#111827;
+    color:#aaa;
+    margin-top:30px;
+}
+.bg-animation{
+    position:fixed;
+    top:0;
+    left:0;
+    width:100%;
+    height:100%;
+    overflow:hidden;
+    z-index:-1;
+}
+
+.bg-animation span{
+    position:absolute;
+    display:block;
+    width:20px;
+    height:20px;
+    background:#00ff99;
+    border-radius:50%;
+    opacity:0.3;
+    animation:float 15s linear infinite;
+}
+
+.bg-animation span:nth-child(1){left:10%;animation-duration:12s;}
+.bg-animation span:nth-child(2){left:30%;animation-duration:18s;}
+.bg-animation span:nth-child(3){left:50%;animation-duration:14s;}
+.bg-animation span:nth-child(4){left:70%;animation-duration:20s;}
+.bg-animation span:nth-child(5){left:90%;animation-duration:16s;}
+
+@keyframes float{
+    0%{
+        transform:translateY(100vh) scale(0);
+    }
+    100%{
+        transform:translateY(-100px) scale(2);
+    }
+}
+.light{
+    background:#f5f5f5;
+    color:black;
+    transition:0.5s;
+}
+
+.light .navbar{
+    background:white;
+}
+
+.light .card,
+.light .project{
+    background:#ffffff;
+    color:black;
+}
+#typing{
+    color:#00ff99;
+    font-size:24px;
+    font-weight:bold;
+}
+#loader{
+    position:fixed;
+    top:0;
+    left:0;
+    width:100%;
+    height:100%;
+    background:#0f172a;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    z-index:9999;
+}
+
+#loader h1{
+    color:#00ff99;
+    animation:blink 1s infinite;
+}
+
+@keyframes blink{
+    50%{
+        opacity:0.3;
+    }
+}
+.reveal{
+    opacity:0;
+    transform:translateY(50px);
+    transition:1s;
+}
+
+.reveal.active{
+    opacity:1;
+    transform:translateY(0);
+}
+</style>
+
+</head>
+
+<body>
+<div id="loader">
+    <h1>Loading...</h1>
+</div>
+<div class="bg-animation">
+    <span></span>
+    <span></span>
+    <span></span>
+    <span></span>
+    <span></span>
+</div>
+<nav class="navbar">
+    <h2>MK Raja</h2>
+
+    <ul>
+        <li><a href="#">Home</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#contact">Contact</a></li>
+    </ul>
+</nav>
+<button onclick="toggleTheme()">🌙</button>
+<section class="hero">
+
+<img src="myphoto.jpg" class="profile">
+
+<h1>MK Raja</h1>
+
+<h3><span id="typing"></span></h3>
+
+<img src="logo.jpg" class="logo">
+
+<h3>DJ MK Raja Deoghar</h3>
+
+<p>Future Full Stack Web Developer</p>
+
+<button onclick="subscribe()">Subscribe</button>
+<div class="social">
+<a href="https://YouTube.com/@djmkrajadeoghar33">YouTube</a>
+|
+<a href="https://instagram.com/mithunkumarrana33">Instagram</a>
+</div>
+</section>
+
+<section id="about" class="about reveal">
+
+<h2>About Me</h2>
+
+<p>
+Hi, I'm <b>MK Raja</b>.<br>
+I am a YouTuber, DJ and Future Full Stack Web Developer.
+I love creating websites, editing videos and learning new technologies.
+</p>
+
+</section>
+<section id="skills" class="skills reveal">
+
+<h2>My Skills</h2>
+
+<p>HTML</p>
+<progress value="90" max="100"></progress>
+
+<p>CSS</p>
+<progress value="80" max="100"></progress>
+
+<p>JavaScript</p>
+<progress value="65" max="100"></progress>
+
+</section>
+<section id="projects" class="projects reveal">
+
+<h2>My Projects</h2>
+
+<div class="project">
+<h3>Portfolio Website</h3>
+<p>My personal portfolio made with HTML, CSS & JavaScript.</p>
+</div>
+
+<div class="project">
+<h3>YouTube Channel</h3>
+<p>DJ MK Raja Deoghar - Remix & Entertainment Videos.</p>
+</div>
+
+</section>
+<section id="contact" class="contact reveal">
+
+<h2>Contact Me</h2>
+
+<input type="text" placeholder="Your Name">
+
+<input type="email" placeholder="Your Email">
+
+<textarea placeholder="Your Message"></textarea>
+
+<button>Send Message</button>
+
+</section>
+<footer>
+
+<p>© 2026 MK Raja | DJ MK Raja Deoghar</p>
+
+</footer>
+<div></div>
+
+<script>
+
+function subscribe(){
+alert("Thanks For Subscribing ❤️");
+}
+function toggleTheme(){
+
+document.body.classList.toggle("light");
+
+}
+const text = [
+    "Web Developer",
+    "YouTuber",
+    "DJ"
+];
+
+let index = 0;
+
+function typing(){
+    document.getElementById("typing").innerHTML = text[index];
+    index++;
+
+    if(index >= text.length){
+        index = 0;
+    }
+}
+
+typing();
+setInterval(typing,2000);
+window.onload = function(){
+
+    setTimeout(function(){
+
+        document.getElementById("loader").style.display="none";
+
+    },2000);
+
+}
+window.addEventListener("scroll", function(){
+
+    let reveals = document.querySelectorAll(".reveal");
+
+    reveals.forEach(function(reveal){
+
+        let windowHeight = window.innerHeight;
+        let top = reveal.getBoundingClientRect().top;
+
+        if(top < windowHeight - 100){
+            reveal.classList.add("active");
+        }
+
+    });
+
+});
+</script>
+
+</body>
+</html>
