@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MK Raja Admin</title>
+
+<style>
+body{
+    background:#111827;
+    color:white;
+    font-family:Arial;
+    padding:20px;
+}
+
+.container{
+    max-width:500px;
+    margin:auto;
+    background:#1f2937;
+    padding:20px;
+    border-radius:15px;
+}
+
+input,select{
+    width:100%;
+    padding:12px;
+    margin:10px 0;
+    border:none;
+    border-radius:8px;
+}
+
+button{
+    width:100%;
+    padding:14px;
+    background:#22c55e;
+    color:white;
+    border:none;
+    border-radius:10px;
+    font-size:18px;
+}
+textarea{
+    width:100%;
+    padding:12px;
+    margin:10px 0;
+    border:none;
+    border-radius:8px;
+    height:100px;
+    resize:none;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h2>MK Raja Admin Panel</h2>
+<button onclick="logout()" style="background:red;margin-bottom:15px;">
+Logout
+</button>
+<input type="text" id="name" placeholder="Product Name">
+
+<input type="number" id="price" placeholder="Price">
+
+<textarea id="description" placeholder="Product Description"></textarea>
+
+<select id="category">
+    <option>Free Song</option>
+    <option>FLP</option>
+    <option>FLM</option>
+    <option>Sample Pack</option>
+</select>
+
+<label>Image</label>
+<input type="file" id="image">
+
+<label>File</label>
+<input type="file" id="file">
+
+<button onclick="addProduct()">
+Add Product
+</button>
+
+<p id="status"></p>
+<h3>All Products</h3>
+
+<div id="productList"></div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="supabase.js"></script>
+<script src="admin.js"></script>
+
+</body>
+</html>

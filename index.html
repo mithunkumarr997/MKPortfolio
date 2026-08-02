@@ -24,31 +24,35 @@ color:white;
 }
 
 .navbar{
-display:flex;
-justify-content:space-between;
-align-items:center;
-padding:15px 30px;
-background:#111827;
-position:sticky;
-top:0;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:15px 20px;
 }
 
 .navbar h2{
-color:#00ff99;
+    font-size:22px;
+    white-space:nowrap;
+    margin:0;
 }
 
-.navbar ul{
-display:flex;
-list-style:none;
+.nav-menu{
+    display:flex;
+    gap:20px;
+    list-style:none;
+    margin:0;
+    padding:0;
+    flex-wrap:nowrap;
 }
 
-.navbar li{
-margin-left:20px;
+.navbar ul li a{
+    text-decoration:none;
+    font-size:17px;
+    font-weight:600;
 }
 
-.navbar a{
-color:white;
-text-decoration:none;
+.theme-btn{
+    margin-left:15px;
 }
 
 .hero{
@@ -119,28 +123,22 @@ margin-top:10px;
 }
 
 button{
-    padding:14px 30px;
-    font-size:18px;
-    font-weight:bold;
+    background:#22c55e;
     color:white;
     border:none;
+    padding:14px 30px;
     border-radius:50px;
+    font-size:18px;
+    font-weight:bold;
     cursor:pointer;
-    background:linear-gradient(45deg,#00ff99,#00ccff,#00ff99);
-    background-size:300% 300%;
-    animation:gradient 4s ease infinite;
     transition:0.3s;
-    box-shadow:0 0 15px #00ff99;
+    box-shadow:0 8px 20px rgba(34,197,94,0.3);
 }
 
 button:hover{
-    transform:scale(1.08);
-    box-shadow:0 0 20px #00ff99,
-               0 0 40px #00ff99,
-               0 0 60px #00ff99;
-}
-button{
-    transition:0.3s;
+    background:#16a34a;
+    transform:scale(1.05);
+    box-shadow:0 12px 25px rgba(34,197,94,0.4);
 }
 
 button:hover{
@@ -321,19 +319,36 @@ footer{
     }
 }
 .light{
-    background:#f5f5f5;
-    color:black;
-    transition:0.5s;
+    background:#f8fafc;
+    color:#1f2937;
 }
-
+.light h1,
+.light h2,
+.light h3,
+.light p,
+.light a,
+.light span,
+.light label{
+    color:#1f2937 !important;
+}
 .light .navbar{
-    background:white;
+    background:#ffffff;
 }
 
+.light .download-card,
+.light .project,
 .light .card,
-.light .project{
+.light .buy-box{
     background:#ffffff;
-    color:black;
+    color:#1f2937;
+}
+
+.light button{
+    background:#22c55e;
+    color:white;
+}
+.light *{
+    color:#1f2937;
 }
 #typing{
     color:#00ff99;
@@ -373,11 +388,319 @@ footer{
     opacity:1;
     transform:translateY(0);
 }
+.downloads{
+    padding:10px 20px 30px;
+    margin-top:0;
+    text-align:center;
+}
+
+.download-card{
+    background:#ffffff;
+    border-radius:20px;
+    padding:20px;
+    margin:20px auto;
+    width:90%;
+    max-width:340px;
+    box-shadow:0 8px 25px rgba(0,0,0,0.12);
+    transition:0.3s;
+    border:1px solid #e5e7eb;
+}
+
+.download-card:hover{
+    transform:translateY(-8px);
+    box-shadow:0 15px 35px rgba(0,0,0,0.18);
+}
+
+.download-card h3{
+    color:#00ff99;
+}
+#search{
+    display:block;
+    width:90%;
+    max-width:500px;
+    margin:10px auto 20px;
+    padding:15px 20px;
+    border:2px solid #ddd;
+    border-radius:50px;
+    background:#fff;
+    font-size:18px;
+    box-sizing:border-box;
+}
+
+    position:sticky;
+    top:80px;
+    z-index:1000;
+}
+
+.filter-buttons button{
+    margin:5px;
+}
+.popup{
+    display:none;
+    position:fixed;
+    top:0;
+    left:0;
+    width:100%;
+    height:100%;
+    background:rgba(0,0,0,0.7);
+    justify-content:center;
+    align-items:center;
+}
+
+.popup-box{
+    background:#1e293b;
+    padding:20px;
+    border-radius:15px;
+    width:85%;
+    max-width:350px;
+    text-align:center;
+}
+
+.close{
+    float:right;
+    font-size:28px;
+    cursor:pointer;
+    color:white;
+}
+.product-img{
+    width:100%;
+    max-width:250px;
+    border-radius:15px;
+    margin-bottom:15px;
+}
+.buy-popup{
+display:none;
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:100%;
+background:rgba(0,0,0,.8);
+justify-content:center;
+align-items:center;
+z-index:9999;
+}
+
+.buy-box{
+width:90%;
+max-width:350px;
+background:#1f2937;
+padding:20px;
+border-radius:15px;
+text-align:center;
+}
+
+.buy-img{
+width:180px;
+border-radius:10px;
+margin-bottom:15px;
+}
+
+.pay-btn{
+width:100%;
+padding:14px;
+background:#00e676;
+color:#fff;
+border:none;
+border-radius:10px;
+font-size:18px;
+font-weight:bold;
+cursor:pointer;
+}
+
+.close{
+float:right;
+font-size:30px;
+cursor:pointer;
+color:#fff;
+}
+audio{
+    width:100%;
+    margin:10px 0;
+}
+.badge{
+display:inline-block;
+background:#ff3d00;
+color:white;
+padding:6px 12px;
+border-radius:20px;
+font-size:14px;
+font-weight:bold;
+margin-bottom:10px;
+}
+.hero{
+    text-align:center;
+    padding:80px 20px;
+    background:linear-gradient(135deg,#22c55e,#3b82f6);
+    color:white;
+    border-radius:0 0 30px 30px;
+}
+
+.hero h1{
+    font-size:42px;
+    margin-bottom:10px;
+}
+
+.hero p{
+    font-size:18px;
+    margin-bottom:25px;
+}
+.image-popup{
+display:none;
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:100%;
+background:rgba(0,0,0,.8);
+justify-content:center;
+align-items:center;
+z-index:9999;
+}
+
+.image-popup img{
+max-width:90%;
+max-height:90%;
+border-radius:15px;
+}
+.menu-icon{
+    display:none;
+    font-size:30px;
+    cursor:pointer;
+    color:#1f2937;
+}
+
+
+.theme-btn{
+    background:none;
+    border:none;
+    font-size:24px;
+    cursor:pointer;
+    box-shadow:none;
+    padding:5px 10px;
+}
+body.dark .navbar{
+    background:#111827;
+}
+
+body.dark #search{
+    background:#1f2937;
+    color:#fff;
+    border:2px solid #374151;
+}
+
+body.dark #search::placeholder{
+    color:#bdbdbd;
+}
+
+body.dark .download-card{
+    background:#1f2937;
+    color:#fff;
+}
+
+body.dark .download-card p,
+body.dark .download-card h3{
+    color:#fff;
+}
+body.dark{
+    background:#111827;
+    color:white;
+}
+
+body.light{
+    background:#ffffff;
+    color:#111827;
+}
+body.dark .nav-menu a{
+    color:#ffffff;
+}
+
+body.dark .nav-menu a:hover{
+    color:#00ff99;
+}
+.filter-buttons{
+    margin-top:25px;
+}
+.menu-btn{
+    display:none;
+    background:none;
+    border:none;
+    font-size:28px;
+    color:#222;
+    cursor:pointer;
+    padding:5px;
+}
+
+@media (max-width:768px){
+.navbar{display:flex;align-items:center;justify-content:space-between;position:relative;}
+.menu-btn{display:block;background:none;border:none;font-size:28px;box-shadow:none;margin:0;padding:5px;}
+.nav-menu{
+display:none;
+position:absolute;
+top:60px;
+left:0;
+width:100%;
+background:#fff;
+flex-direction:column;
+text-align:center;
+padding:15px 0;
+box-shadow:0 5px 20px rgba(0,0,0,.15);
+z-index:999;
+}
+.nav-menu.active{display:flex;}
+}
+
+.menu-btn{
+    display:block;
+}
+
+}
+.downloads h2{
+    text-align: center;
+    width: 100%;
+    margin: 30px 0;
+}
+.featured-title{
+    text-align:center;
+    width:100%;
+    display:block;
+    margin:30px auto;
+}
+.download-card{
+    width:90%;
+    max-width:380px;
+    margin:30px auto;
+    text-align:center;
+}
+
+.download-card img{
+    display:block;
+    margin:0 auto;
+    width:100%;
+    border-radius:15px;
+}
+
+.download-card h3,
+.download-card p{
+    text-align:center;
+}
+
+.download-card audio{
+    width:100%;
+    margin:15px auto;
+    display:block;
+}
+
+.download-card button{
+    display:block;
+    width:220px;
+    margin:15px auto;
+}
 </style>
 
 </head>
 
-<body>
+<body class="light">
 <div id="loader">
     <h1>Loading...</h1>
 </div>
@@ -388,17 +711,86 @@ footer{
     <span></span>
     <span></span>
 </div>
+<section class="hero">
+
+<h1>MK Raja Resources</h1>
+
+<p>Premium FLP • FLM • Sample Packs</p>
+
+<button onclick="document.getElementById('downloads').scrollIntoView({behavior:'smooth'})">
+🛒 Shop Now
+</button>
+
+</section>
+
 <nav class="navbar">
+
     <h2>MK Raja</h2>
 
-    <ul>
+    <button class="menu-btn" onclick="toggleMenu()">☰</button>
+
+    <ul class="nav-menu">
         <li><a href="#">Home</a></li>
         <li><a href="#about">About</a></li>
         <li><a href="#skills">Skills</a></li>
         <li><a href="#contact">Contact</a></li>
     </ul>
+<button class="theme-btn" onclick="toggleTheme()">🌙</button>
 </nav>
-<button onclick="toggleTheme()">🌙</button>
+
+<section id="downloads" class="downloads">
+<input type="text" id="search" placeholder="🔍 Search files..." onkeyup="searchFiles()">
+<div class="filter-buttons">
+    <button onclick="filterFiles('all')">All</button>
+    <button onclick="filterFiles('flp')">FLP</button>
+    <button onclick="filterFiles('flm')">FLM</button>
+    <button onclick="filterFiles('sample')">Sample Pack</button>
+</div>
+</section>
+<h2 class="featured-title">🔥 Featured Products</h2>
+
+<div class="download-card flp">
+<div class="badge">🔥 BEST SELLER</div>
+<img src="hardbass.jpg" class="product-img" onclick="showImage(this.src)">
+
+<h3>🔥 Hard Bass Remix FLP</h3>
+
+<p>⭐⭐⭐⭐⭐ (4.9)</p>
+
+<p><b>Price: ₹499</b></p>
+<audio controls>
+    <source src="preview.mp3" type="audio/mpeg">
+    Your browser does not support the audio tag.
+</audio>
+<button>▶ Preview</button>
+
+<button onclick="openBuyPopup('hardbass.jpg','Hard Bass Remix FLP','₹499','Size: 188 MB | FL Studio Project')">
+🛒 Buy Now
+</button>
+
+</div>
+<div class="download-card Sample">
+
+<img src="samplepack.jpg" class="product-img" onclick="showImage(this.src)">
+
+<h3>🔥 Sample Pack Vol.1</h3>
+
+<p>⭐⭐⭐⭐⭐ (4.9)</p>
+
+<p><b>Price: ₹1449</b></p>
+<audio controls>
+    <source src="preview.mp3" type="audio/mpeg">
+    Your browser does not support the audio tag.
+</audio>
+<button>▶ Preview</button>
+
+<button onclick="openBuyPopup('samplepack.jpg','Sample Pack vol.1','₹1449','Size: 98 MB | FL Studio Project')">
+🛒 Buy Now
+</button>
+
+</div>
+</section>
+</section>
 <section class="hero">
 
 <img src="myphoto.jpg" class="profile">
@@ -486,10 +878,9 @@ I love creating websites, editing videos and learning new technologies.
 function subscribe(){
 alert("Thanks For Subscribing ❤️");
 }
-function toggleTheme(){
-
-document.body.classList.toggle("light");
-
+function toggleTheme() {
+    document.body.classList.toggle("dark");
+    document.body.classList.toggle("light");
 }
 const text = [
     "Web Developer",
@@ -535,6 +926,155 @@ window.addEventListener("scroll", function(){
     });
 
 });
+function startDownload(file){
+
+let time = 5;
+
+let btn = document.getElementById("downloadBtn");
+
+let timer = setInterval(function(){
+
+btn.innerHTML = "Downloading in " + time;
+
+time--;
+
+if(time < 0){
+
+clearInterval(timer);
+
+btn.innerHTML = "Downloading...";
+
+window.location.href = file;
+
+}
+
+},1000);
+
+}
+
+function searchFiles(){
+
+let input = document.getElementById("search").value.toLowerCase();
+
+let cards = document.querySelectorAll(".download-card");
+
+cards.forEach(function(card){
+
+let text = card.innerText.toLowerCase();
+
+if(text.includes(input)){
+    card.style.display = "block";
+}else{
+    card.style.display = "none";
+}
+
+});
+
+}
+function filterFiles(type){
+
+let cards = document.querySelectorAll(".download-card");
+
+cards.forEach(function(card){
+
+if(type === "all"){
+    card.style.display = "block";
+}
+else if(card.classList.contains(type)){
+    card.style.display = "block";
+}
+else{
+    card.style.display = "none";
+}
+
+});
+
+}
+function openPopup(title, info, file){
+
+    document.getElementById("popup").style.display = "flex";
+    document.getElementById("fileTitle").innerText = title;
+    document.getElementById("fileInfo").innerText = info;
+
+    document.getElementById("downloadBtn").onclick = function(){
+        startDownload(file);
+    }
+
+}
+
+function closePopup(){
+    document.getElementById("popup").style.display = "none";
+}
+function openBuyPopup(img,title,price,info){
+
+document.getElementById("buyPopup").style.display="flex";
+
+document.getElementById("buyImage").src=img;
+
+document.getElementById("buyTitle").innerText=title;
+
+document.getElementById("buyPrice").innerText=price;
+
+document.getElementById("buyInfo").innerText=info;
+
+}
+
+function closeBuyPopup(){
+
+document.getElementById("buyPopup").style.display="none";
+
+}
+function startPayment(){
+
+alert("Payment Gateway Coming Soon!");
+
+}
+function showImage(src){
+document.getElementById("imagePopup").style.display="flex";
+document.getElementById("popupImg").src=src;
+}
+
+function closeImage(){
+document.getElementById("imagePopup").style.display="none";
+}
+function toggleMenu(){
+    document.querySelector(".nav-menu").classList.toggle("active");
+}
+</script>
+<div id="popup" class="popup">
+    <div class="popup-box">
+        <span class="close" onclick="closePopup()">&times;</span>
+        <h2 id="fileTitle"></h2>
+        <p id="fileInfo"></p>
+        <button id="downloadBtn">⬇ Download Now</button>
+    </div>
+</div>
+<div id="buyPopup" class="buy-popup">
+
+  <div class="buy-box">
+
+    <span class="close" onclick="closeBuyPopup()">&times;</span>
+
+    <img id="buyImage" src="" class="buy-img">
+
+    <h2 id="buyTitle"></h2>
+
+    <h3 id="buyPrice"></h3>
+
+    <p id="buyInfo"></p>
+
+    <button class="pay-btn" onclick="startPayment()">
+💳 Proceed to Payment
+</button>
+
+  </div>
+
+</div>
+<div id="imagePopup" class="image-popup" onclick="closeImage()">
+    <img id="popupImg">
+</div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="supabase.js">
 </script>
 
 </body>
